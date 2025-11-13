@@ -42,7 +42,18 @@ function init() {
       const model = glft.scene;
 
       // wait until the model can be added to the scene without blocking due to shader compilation
-      model.position.x = -20;
+      model.position.x = 0;
+      await renderer.compileAsync(model, camera, scene);
+      scene.add(model);
+    });
+
+    loader.load("models/snowman.glb", async function (glft) {
+      const model = glft.scene;
+
+      // wait until the model can be added to the scene without blocking due to shader compilation
+      model.position.x = -3;
+      model.position.y = 0;
+      model.rotation.y = 2.5;
       await renderer.compileAsync(model, camera, scene);
       scene.add(model);
     });
