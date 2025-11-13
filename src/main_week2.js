@@ -28,27 +28,25 @@ function init() {
 
   // model
 
-  new HDRLoader()
-    .setPath("textures/")
-    .load("rogland_moonlit_night_1k.hdr", function (texture) {
-      texture.mapping = THREE.EquirectangularReflectionMapping;
+  new HDRLoader().setPath("./").load("textures/snow.hdr", function (texture) {
+    texture.mapping = THREE.EquirectangularReflectionMapping;
 
-      scene.background = texture;
-      scene.environment = texture;
+    scene.background = texture;
+    scene.environment = texture;
 
-      // model
+    // model
 
-      const loader = new GLTFLoader().setPath("/");
+    const loader = new GLTFLoader().setPath("./");
 
-      loader.load("landscape/landscape.gltf", async function (gltf) {
-        const model = gltf.scene;
+    loader.load("landscape/landscape.glb", async function (glft) {
+      const model = glft.scene;
 
-        // wait until the model can be added to the scene without blocking due to shader compilation
-        model.position.x = -20;
-        await renderer.compileAsync(model, camera, scene);
-        scene.add(model);
-      });
+      // wait until the model can be added to the scene without blocking due to shader compilation
+      model.position.x = -20;
+      await renderer.compileAsync(model, camera, scene);
+      scene.add(model);
     });
+  });
 
   const axesHelper = new THREE.AxesHelper(5);
   scene.add(axesHelper);
